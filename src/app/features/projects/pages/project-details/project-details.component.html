@@ -1,0 +1,590 @@
+
+@if (project(); as project) {
+
+  <!-- HERO -->
+  <section class="project-hero">
+
+    <div class="project-hero__image">
+      <img [src]="project.image" [alt]="project.name">
+    </div>
+
+    <div class="project-hero__overlay"></div>
+
+    <div class="project-hero__content">
+
+      <a routerLink="/" class="back-link">
+        <span>←</span> Back to Home
+      </a>
+
+      <div class="project-hero__label">
+        {{ project.category }} Project
+      </div>
+
+      <h1>{{ project.name }}</h1>
+
+      <p>{{ project.tagline }}</p>
+
+      <div class="project-hero__meta">
+        <span>⌖ {{ project.location }}</span>
+        <span>◷ {{ project.year }}</span>
+        <span>▦ {{ project.units }}</span>
+      </div>
+
+      <span
+        class="project-status"
+        [class.completed]="project.status === 'Completed'"
+        [class.progress]="project.status === 'In Progress'"
+        [class.upcoming]="project.status === 'Upcoming'"
+      >
+        {{ project.status }}
+      </span>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECT OVERVIEW -->
+  <section class="project-overview section-padding">
+
+    <div class="details-container">
+
+      <div class="section-heading">
+        <span class="eyebrow">PROJECT OVERVIEW</span>
+        <h2>
+          Designed for <span>Better Living.</span>
+        </h2>
+      </div>
+
+      <div class="overview-grid">
+
+        <div class="overview-text">
+          <h3>{{ project.tagline }}</h3>
+          <p>{{ project.overview }}</p>
+          <p>{{ project.description }}</p>
+        </div>
+
+        <div class="metrics-grid">
+
+          @for (metric of project.metrics; track metric.label) {
+            <div class="metric-card">
+              <span class="metric-icon">{{ metric.icon }}</span>
+              <strong>{{ metric.value }}</strong>
+              <small>{{ metric.label }}</small>
+            </div>
+          }
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GALLERY -->
+  <section class="project-gallery section-padding">
+
+    <div class="details-container">
+
+      <div class="section-heading">
+        <span class="eyebrow">VISUAL EXPERIENCE</span>
+        <h2>Explore the <span>Project.</span></h2>
+        <p>Discover the architectural vision and spaces of this development.</p>
+      </div>
+
+      <div class="gallery-grid">
+
+        @for (image of project.gallery; track image; let i = $index) {
+          <div class="gallery-item" [class.gallery-item--featured]="i === 0">
+            <img
+              [src]="image"
+              [alt]="project.name + ' - View ' + (i + 1)"
+              loading="lazy"
+            >
+          </div>
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SPECIFICATIONS -->
+  <section class="project-specifications section-padding">
+
+    <div class="details-container">
+
+      <div class="section-heading">
+        <span class="eyebrow">PROJECT INFORMATION</span>
+        <h2>Project <span>Specifications.</span></h2>
+      </div>
+
+      <div class="specifications-grid">
+
+        @for (spec of project.specifications; track spec.label) {
+          <div class="specification-item">
+            <span>{{ spec.label }}</span>
+            <strong>{{ spec.value }}</strong>
+          </div>
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section class="project-architecture section-padding">
+
+    <div class="details-container architecture-grid">
+
+      <div class="architecture-content">
+
+        <span class="eyebrow">ARCHITECTURAL VISION</span>
+
+        <h2>
+          Architecture Meets <span>Purpose.</span>
+        </h2>
+
+        <p>{{ project.architectureDetails.concept }}</p>
+
+        <div class="architecture-list">
+
+          <div>
+            <span>Architectural Style</span>
+            <strong>{{ project.architectureDetails.style }}</strong>
+          </div>
+
+          <div>
+            <span>Facade</span>
+            <strong>{{ project.architectureDetails.facade }}</strong>
+          </div>
+
+          <div>
+            <span>Orientation</span>
+            <strong>{{ project.architectureDetails.orientation }}</strong>
+          </div>
+
+          <div>
+            <span>Natural Lighting</span>
+            <strong>{{ project.architectureDetails.naturalLighting }}</strong>
+          </div>
+
+          <div>
+            <span>Ventilation</span>
+            <strong>{{ project.architectureDetails.ventilation }}</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="architecture-image">
+        <img [src]="project.gallery[1] || project.image" [alt]="project.name">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- UNIT TYPES -->
+  @if (project.unitTypes.length > 0) {
+    <section class="project-units section-padding">
+
+      <div class="details-container">
+
+        <div class="section-heading">
+          <span class="eyebrow">SPACES & LAYOUTS</span>
+          <h2>Discover Our <span>Units.</span></h2>
+          <p>Explore the different spaces planned for this development.</p>
+        </div>
+
+        <div class="units-grid">
+
+          @for (unit of project.unitTypes; track unit.type) {
+            <article class="unit-card">
+
+              <div class="unit-card__icon">⌂</div>
+
+              <h3>{{ unit.type }}</h3>
+
+              <p>{{ unit.description }}</p>
+
+              <div class="unit-card__details">
+                <span>{{ unit.quantity }} Units</span>
+                <span>{{ unit.area }}</span>
+              </div>
+
+            </article>
+          }
+
+        </div>
+
+      </div>
+
+    </section>
+  }
+
+  <!-- FEATURES & AMENITIES -->
+  <section class="project-features section-padding">
+
+    <div class="details-container">
+
+      <div class="section-heading">
+        <span class="eyebrow">PROJECT FEATURES</span>
+        <h2>Made for <span>Comfort.</span></h2>
+      </div>
+
+      <div class="features-grid">
+
+        @for (feature of project.features; track feature.title) {
+          <article class="feature-card">
+            <span class="feature-icon">{{ feature.icon }}</span>
+            <h3>{{ feature.title }}</h3>
+            <p>{{ feature.description }}</p>
+          </article>
+        }
+
+      </div>
+
+      @if (project.amenities.length > 0) {
+        <div class="amenities-section">
+
+          <h3>Additional Amenities</h3>
+
+          <div class="amenities-grid">
+
+            @for (amenity of project.amenities; track amenity.name) {
+              <div class="amenity-item">
+                <span>{{ amenity.icon }}</span>
+                <div>
+                  <strong>{{ amenity.name }}</strong>
+                  <small>{{ amenity.description }}</small>
+                </div>
+              </div>
+            }
+
+          </div>
+
+        </div>
+      }
+
+    </div>
+
+  </section>
+
+  <!-- CONSTRUCTION -->
+  <section class="project-construction section-padding">
+
+    <div class="details-container">
+
+      <div class="section-heading">
+        <span class="eyebrow">CONSTRUCTION DETAILS</span>
+        <h2>Quality in Every <span>Detail.</span></h2>
+      </div>
+
+      <div class="construction-grid">
+
+        <div>
+          <span>Structure</span>
+          <strong>{{ project.constructionDetails.structure }}</strong>
+        </div>
+
+        <div>
+          <span>Foundation</span>
+          <strong>{{ project.constructionDetails.foundation }}</strong>
+        </div>
+
+        <div>
+          <span>Exterior Walls</span>
+          <strong>{{ project.constructionDetails.exteriorWalls }}</strong>
+        </div>
+
+        <div>
+          <span>Insulation</span>
+          <strong>{{ project.constructionDetails.insulation }}</strong>
+        </div>
+
+        <div>
+          <span>Windows</span>
+          <strong>{{ project.constructionDetails.windows }}</strong>
+        </div>
+
+        <div>
+          <span>Flooring</span>
+          <strong>{{ project.constructionDetails.flooring }}</strong>
+        </div>
+
+        <div>
+          <span>Finishing</span>
+          <strong>{{ project.constructionDetails.finishing }}</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECT TIMELINE -->
+  <section class="project-timeline section-padding">
+
+    <div class="details-container">
+
+      <div class="section-heading">
+        <span class="eyebrow">PROJECT JOURNEY</span>
+        <h2>From Vision to <span>Reality.</span></h2>
+      </div>
+
+      <div class="timeline">
+
+        @for (milestone of project.milestones; track milestone.title) {
+
+          <div
+            class="timeline-item"
+            [class.completed]="milestone.status === 'COMPLETED'"
+            [class.in-progress]="milestone.status === 'IN_PROGRESS'"
+          >
+
+            <div class="timeline-marker"></div>
+
+            <div class="timeline-content">
+
+              <span class="timeline-year">{{ milestone.year }}</span>
+
+              <h3>{{ milestone.title }}</h3>
+
+              <p>{{ milestone.description }}</p>
+
+              <small>{{ milestone.status.replace('_', ' ') }}</small>
+
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ENVIRONMENT -->
+  <section class="project-environment section-padding">
+
+    <div class="details-container environment-grid">
+
+      <div>
+        <span class="eyebrow">LOCATION & LIFESTYLE</span>
+
+        <h2>Discover the <span>Neighborhood.</span></h2>
+
+        <p>{{ project.environment.description }}</p>
+
+        <div class="environment-address">
+          <span>⌖</span>
+          <strong>{{ project.locationDetails.address }}</strong>
+        </div>
+      </div>
+
+      <div class="environment-info">
+
+        @if (project.environment.accessibility.length > 0) {
+          <div>
+            <h3>Accessibility</h3>
+            @for (item of project.environment.accessibility; track item) {
+              <p>✓ {{ item }}</p>
+            }
+          </div>
+        }
+
+        @if (project.environment.nearbyFacilities.length > 0) {
+          <div>
+            <h3>Nearby Facilities</h3>
+            @for (item of project.environment.nearbyFacilities; track item) {
+              <p>✓ {{ item }}</p>
+            }
+          </div>
+        }
+
+        @if (project.locationDetails.nearbyPlaces.length > 0) {
+          <div>
+            <h3>Nearby Places</h3>
+            @for (place of project.locationDetails.nearbyPlaces; track place.name) {
+              <p>
+                {{ place.name }} — {{ place.distance }}
+              </p>
+            }
+          </div>
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- INVESTMENT ADVANTAGES -->
+  <section class="project-investment section-padding">
+
+    <div class="details-container">
+
+      <div class="section-heading">
+        <span class="eyebrow">INVESTMENT OPPORTUNITY</span>
+        <h2>Discover the <span>Potential.</span></h2>
+      </div>
+
+      <div class="investment-grid">
+
+        @for (advantage of project.investmentAdvantages; track advantage) {
+          <div class="investment-item">
+            <span>✓</span>
+            <p>{{ advantage }}</p>
+          </div>
+        }
+
+      </div>
+
+      <div class="availability">
+        <span>Availability</span>
+        <strong>{{ project.commercial.availability.replace('_', ' ') }}</strong>
+
+        @if (project.commercial.startingPrice) {
+          <p>
+            Starting from
+            {{ project.commercial.startingPrice | number }} {{ project.commercial.currency }}
+            {{ project.commercial.priceUnit }}
+          </p>
+        }
+
+        <p>{{ project.commercial.reservationInfo }}</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DOCUMENTS -->
+  @if (project.documents.length > 0) {
+    <section class="project-documents section-padding">
+
+      <div class="details-container">
+
+        <div class="section-heading">
+          <span class="eyebrow">PROJECT RESOURCES</span>
+          <h2>Useful <span>Documents.</span></h2>
+        </div>
+
+        <div class="documents-grid">
+
+          @for (document of project.documents; track document.title) {
+            <div class="document-card">
+
+              <span class="document-icon">▤</span>
+
+              <div>
+                <h3>{{ document.title }}</h3>
+                <p>{{ document.description }}</p>
+                <small>{{ document.type }}</small>
+              </div>
+
+              @if (document.url) {
+                <a [href]="document.url" target="_blank" rel="noopener">
+                  View ↗
+                </a>
+              }
+
+            </div>
+          }
+
+        </div>
+
+      </div>
+
+    </section>
+  }
+
+  <!-- FAQ -->
+  @if (project.faqs.length > 0) {
+    <section class="project-faq section-padding">
+
+      <div class="details-container">
+
+        <div class="section-heading">
+          <span class="eyebrow">HAVE QUESTIONS?</span>
+          <h2>Frequently Asked <span>Questions.</span></h2>
+        </div>
+
+        <div class="faq-list">
+
+          @for (faq of project.faqs; track faq.question; let i = $index) {
+            <details class="faq-item" [open]="i === 0">
+
+              <summary>
+                {{ faq.question }}
+                <span>+</span>
+              </summary>
+
+              <p>{{ faq.answer }}</p>
+
+            </details>
+          }
+
+        </div>
+
+      </div>
+
+    </section>
+  }
+
+  <!-- CONTACT CTA -->
+  <section class="project-contact">
+
+    <div class="details-container project-contact__content">
+
+      <span class="eyebrow">LET'S BUILD SOMETHING TOGETHER</span>
+
+      <h2>
+        Interested in <span>{{ project.name }}?</span>
+      </h2>
+
+      <p>
+        Get in touch with our team to learn more about this project
+        and explore the available opportunities.
+      </p>
+
+      <a routerLink="/contact" class="contact-button">
+        Contact Our Team <span>↗</span>
+      </a>
+
+      <a routerLink="/" class="back-portfolio">
+        ← Back to Portfolio
+      </a>
+
+    </div>
+
+  </section>
+
+} @else {
+
+  <!-- PROJECT NOT FOUND -->
+  <section class="project-not-found">
+
+    <span class="eyebrow">404 — PROJECT NOT FOUND</span>
+
+    <h1>Project Not <span>Found.</span></h1>
+
+    <p>
+      The project you are looking for does not exist or may have been removed.
+    </p>
+
+    <a routerLink="/" class="contact-button">
+      Back to Home
+    </a>
+
+  </section>
+
+}

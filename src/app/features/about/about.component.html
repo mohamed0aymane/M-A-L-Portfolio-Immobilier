@@ -1,0 +1,189 @@
+
+<main class="about-page">
+
+  <!-- EDITORIAL HERO -->
+  <section class="about-hero">
+    <div class="hero-image"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content container">
+      <span class="eyebrow">
+        <span></span> THE VISION BEHIND M-A-L
+      </span>
+
+      <h1>
+        Real estate is<br>
+        more than <em>property.</em>
+      </h1>
+
+      <p>
+        It is about seeing potential, creating opportunities
+        and building something that lasts.
+      </p>
+
+      <div class="hero-bottom">
+        <span>01 — OUR STORY</span>
+        <span>FES · MOROCCO</span>
+      </div>
+    </div>
+
+    <div class="hero-index">M-A-L / 2026</div>
+  </section>
+
+  <!-- BRAND INTRODUCTION -->
+  <section class="brand-section">
+    <div class="container brand-grid">
+
+      <div class="brand-label">
+        <span class="eyebrow">WHO WE ARE</span>
+        <span class="vertical-line"></span>
+        <span class="small-text">A VISION. A PURPOSE. A LEGACY.</span>
+      </div>
+
+      <div class="brand-content">
+        <h2>
+          We see what a space
+          <span>can become.</span>
+        </h2>
+
+        <p class="brand-lead">
+          M-A-L Real Estate & Investments is driven by a
+          simple belief: every property holds an opportunity
+          waiting to be revealed.
+        </p>
+
+        <p>
+          We focus on identifying promising real estate
+          opportunities, developing valuable projects and
+          creating spaces designed around real needs.
+          From the first investment decision to the final
+          result, our approach is built on careful planning,
+          quality and long-term vision.
+        </p>
+
+        <a routerLink="/" fragment="properties" class="text-link">
+          EXPLORE OUR PROPERTIES <span>↗</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FULL WIDTH IMAGE -->
+  <section class="visual-section">
+    <img
+      src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=2000"
+      alt="Contemporary architectural design"
+      loading="lazy"
+    >
+
+    <div class="visual-caption">
+      <span>ARCHITECTURE · DESIGN · VALUE</span>
+      <span>01 / 03</span>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section class="expertise-section">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">OUR EXPERTISE</span>
+        <h2>Three dimensions.<br><em>One vision.</em></h2>
+      </div>
+
+      <div class="expertise-grid">
+
+        @for (item of expertise; track item.number) {
+          <article class="expertise-card">
+
+            <div class="card-top">
+              <span>{{ item.number }}</span>
+              <span class="card-arrow">↗</span>
+            </div>
+
+            <div>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.description }}</p>
+            </div>
+
+            <div class="card-bottom">
+              {{ item.label }}
+            </div>
+
+          </article>
+        }
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND MANIFESTO -->
+  <section class="manifesto-section">
+    <div class="container manifesto-content">
+
+      <span class="eyebrow">OUR PHILOSOPHY</span>
+
+      <h2>
+        Great investments start with
+        <em>a clear vision.</em>
+        <span>Lasting value comes from the details.</span>
+      </h2>
+
+      <div class="manifesto-footer">
+        <span>M-A-L REAL ESTATE & INVESTMENTS</span>
+        <span>BUILT ON VISION. DRIVEN BY VALUE.</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values-section">
+    <div class="container">
+
+      <div class="values-heading">
+        <div>
+          <span class="eyebrow">WHAT DRIVES US</span>
+          <h2>Our principles.</h2>
+        </div>
+
+        <p>
+          The standards that guide every decision,
+          every partnership and every project.
+        </p>
+      </div>
+
+      <div class="values-list">
+        @for (value of values; track value.number) {
+          <article class="value-row">
+            <span class="value-number">{{ value.number }}</span>
+            <h3>{{ value.title }}</h3>
+            <p>{{ value.description }}</p>
+            <span class="value-arrow">↗</span>
+          </article>
+        }
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="about-contact">
+    <div class="container contact-content">
+
+      <span class="eyebrow">YOUR NEXT OPPORTUNITY STARTS HERE</span>
+
+      <h2>
+        Let's create<br>
+        <em>something meaningful.</em>
+      </h2>
+
+      <a routerLink="/contact" class="contact-button">
+        START A CONVERSATION <span>↗</span>
+      </a>
+
+    </div>
+  </section>
+
+</main>

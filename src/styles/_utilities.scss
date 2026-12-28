@@ -1,0 +1,47 @@
+.text-center {
+  text-align: center;
+}
+
+.text-primary {
+  color: var(--mal-text-primary);
+}
+
+.text-secondary {
+  color: var(--mal-text-secondary);
+}
+
+.text-gold {
+  color: var(--mal-accent);
+}
+
+.bg-white {
+  background: var(--mal-surface);
+}
+
+.bg-beige {
+  background: var(--mal-surface-secondary);
+}
+
+.rounded-md {
+  border-radius: var(--mal-radius-md);
+}
+
+.rounded-lg {
+  border-radius: var(--mal-radius-lg);
+}
+
+.shadow-sm {
+  box-shadow: var(--mal-shadow-sm);
+}
+
+.shadow-md {
+  box-shadow: var(--mal-shadow-md);
+}
+
+.w-full {
+  width: 100%;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}

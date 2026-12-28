@@ -1,0 +1,15 @@
+<button
+  class="mal-button"
+  [class.mal-button--primary]="variant === 'primary'"
+  [class.mal-button--gold]="variant === 'gold'"
+  [class.mal-button--outline]="variant === 'outline'"
+  [class.mal-button--full]="fullWidth"
+  [disabled]="disabled"
+  [type]="type"
+>
+  <span>{{ label }}</span>
+
+  <span class="mal-button__arrow" aria-hidden="true">
+    ↗
+  </span>
+</button>

@@ -1,0 +1,217 @@
+
+<main class="contact-page">
+
+  <!-- HERO -->
+  <section class="contact-hero">
+    <div class="contact-hero__background"></div>
+    <div class="contact-hero__overlay"></div>
+
+    <div class="container contact-hero__content">
+      <span class="eyebrow">
+        <span class="eyebrow__line"></span>
+        LET'S TALK
+      </span>
+
+      <h1>
+        Chaque projet commence
+        <span>par une conversation.</span>
+      </h1>
+
+      <p>
+        Parlons de vos ambitions immobilières et construisons
+        ensemble la suite.
+      </p>
+
+      <div class="contact-hero__bottom">
+        <span>M-A-L REAL ESTATE & INVESTMENTS</span>
+        <span>FÈS · MEKNÈS · MAROC</span>
+      </div>
+    </div>
+
+    <span class="contact-hero__index">CONTACT / 01</span>
+  </section>
+
+  <!-- CONTACT CONTENT -->
+  <section class="contact-section">
+    <div class="container contact-grid">
+
+      <!-- LEFT SIDE -->
+      <aside class="contact-info">
+
+        <span class="eyebrow">
+          <span class="eyebrow__line"></span>
+          GET IN TOUCH
+        </span>
+
+        <h2>
+          Donnons vie
+          <em>à vos idées.</em>
+        </h2>
+
+        <p class="contact-info__intro">
+          Que vous souhaitiez acquérir un bien, investir dans
+          l'immobilier ou développer un nouveau projet, nous
+          sommes disponibles pour échanger avec vous.
+        </p>
+
+        <div class="contact-info__details">
+
+          <div class="contact-detail">
+            <span class="contact-detail__number">01</span>
+            <div>
+              <span class="contact-detail__label">ÉCRIVEZ-NOUS</span>
+              <a href="mailto:mohamedaymanelamhamdi&#64;gmail.com">
+                mohamedaymanelamhamdi&#64;gmail.com
+              </a>
+            </div>
+            <span class="contact-detail__arrow">↗</span>
+          </div>
+
+          <div class="contact-detail">
+            <span class="contact-detail__number">02</span>
+            <div>
+              <span class="contact-detail__label">LOCALISATION</span>
+              <strong>Meknès, Maroc</strong>
+            </div>
+            <span class="contact-detail__arrow">↗</span>
+          </div>
+
+          <div class="contact-detail">
+            <span class="contact-detail__number">03</span>
+            <div>
+              <span class="contact-detail__label">NOS DOMAINES</span>
+              <strong>Immobilier · Investissement · Développement</strong>
+            </div>
+            <span class="contact-detail__arrow">↗</span>
+          </div>
+
+        </div>
+
+        <div class="contact-note">
+          <span class="contact-note__symbol">M</span>
+          <div>
+            <strong>Une vision à construire ?</strong>
+            <p>Le premier pas commence ici.</p>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- RIGHT SIDE / FORM -->
+      <div class="contact-form-wrapper">
+
+        <div class="contact-form-heading">
+          <div>
+            <span class="eyebrow">START A CONVERSATION</span>
+            <h2>Parlez-nous de votre projet.</h2>
+          </div>
+          <span class="contact-form-heading__number">01 — 03</span>
+        </div>
+
+        <p class="contact-form__description">
+          Complétez le formulaire ci-dessous. Nous reviendrons
+          vers vous dans les meilleurs délais.
+        </p>
+
+        <form class="contact-form" (submit)="sendEmail($event)">
+
+          <div class="form-grid">
+
+            <label class="form-field">
+              <span>Nom complet <b>*</b></span>
+              <input
+                name="user_name"
+                type="text"
+                required
+                maxlength="100"
+                autocomplete="name"
+                placeholder="Votre nom et prénom">
+            </label>
+
+            <label class="form-field">
+              <span>Adresse email <b>*</b></span>
+              <input
+                name="user_email"
+                type="email"
+                required
+                maxlength="254"
+                autocomplete="email"
+                placeholder="exemple@email.com">
+            </label>
+
+            <label class="form-field">
+              <span>Téléphone</span>
+              <input
+                name="user_phone"
+                type="tel"
+                maxlength="30"
+                autocomplete="tel"
+                placeholder="+212 6 XX XX XX XX">
+            </label>
+
+            <label class="form-field">
+              <span>Objet de votre demande <b>*</b></span>
+              <select name="subject" required>
+                <option value="" disabled selected>Choisir un sujet</option>
+                <option value="Achat immobilier">Achat immobilier</option>
+                <option value="Investissement">Investissement</option>
+                <option value="Vente immobilière">Vente immobilière</option>
+                <option value="Partenariat">Partenariat</option>
+                <option value="Autre demande">Autre demande</option>
+              </select>
+            </label>
+
+            <label class="form-field form-field--full">
+              <span>Votre message <b>*</b></span>
+              <textarea
+                name="message"
+                rows="5"
+                required
+                maxlength="3000"
+                placeholder="Décrivez-nous votre projet, vos objectifs ou vos questions..."></textarea>
+              <small>3000 caractères maximum</small>
+            </label>
+
+          </div>
+
+          <div class="form-submit">
+            <p>
+              <span>*</span> Champs obligatoires
+            </p>
+
+            <button type="submit" [disabled]="isSending">
+              <span>{{ isSending ? 'ENVOI EN COURS...' : 'ENVOYER MON MESSAGE' }}</span>
+              <span class="form-submit__arrow">
+                {{ isSending ? '...' : '↗' }}
+              </span>
+            </button>
+          </div>
+
+          @if (successMessage) {
+            <p class="feedback feedback--success" role="status">
+              <span>✓</span>
+              {{ successMessage }}
+            </p>
+          }
+
+          @if (errorMessage) {
+            <p class="feedback feedback--error" role="alert">
+              <span>!</span>
+              {{ errorMessage }}
+            </p>
+          }
+
+        </form>
+
+        <div class="contact-form-footer">
+          <span>CONFIDENTIALITÉ</span>
+          <span>Vos informations restent confidentielles.</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  
+
+</main>

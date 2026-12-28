@@ -1,0 +1,158 @@
+
+<section class="details-section">
+  <div class="container">
+
+    <a routerLink="/properties" class="back-link">
+      <span>←</span> Retour aux propriétés
+    </a>
+
+    @if (property; as item) {
+
+      <!-- Heading -->
+      <div class="details-heading">
+        <div class="heading-content">
+          <span class="eyebrow">M-A-L REAL ESTATE / PROPERTY DETAILS</span>
+
+          <h1>{{ item.title }}</h1>
+
+          <p class="location">
+            <span>⌖</span> {{ item.location }}
+          </p>
+        </div>
+
+        <div class="price-wrapper">
+          <span>Prix de vente</span>
+          <strong>
+            {{ item.price | currency:'MAD':'symbol':'1.0-0':'fr-MA' }}
+          </strong>
+        </div>
+      </div>
+
+      <!-- Gallery -->
+      <div class="gallery">
+        <div class="main-image">
+          <img
+            [src]="selectedImage"
+            [alt]="item.title"
+          >
+
+          <span class="image-label">M-A-L COLLECTION</span>
+        </div>
+
+        <div class="thumbnails">
+          @for (image of item.gallery; track image) {
+            <button
+              type="button"
+              [class.active]="selectedImage === image"
+              (click)="selectImage(image)"
+              [attr.aria-label]="'Afficher une autre photo de ' + item.title">
+
+              <img [src]="image" [alt]="item.title">
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Main content -->
+      <div class="details-layout">
+
+        <main class="details-main">
+
+          <!-- Key features -->
+          <div class="features">
+            <div class="feature-item">
+              <span class="feature-icon">⌂</span>
+              <strong>{{ item.area | number }}</strong>
+              <span>Surface (m²)</span>
+            </div>
+
+            <div class="feature-item">
+              <span class="feature-icon">▦</span>
+              <strong>{{ item.bedrooms }}</strong>
+              <span>Chambres</span>
+            </div>
+
+            <div class="feature-item">
+              <span class="feature-icon">◈</span>
+              <strong>{{ item.bathrooms }}</strong>
+              <span>Salles de bain</span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <section class="details-block">
+            <span class="section-number">01 / À PROPOS</span>
+            <h2>Description du bien</h2>
+            <p>{{ item.description }}</p>
+          </section>
+
+          <!-- Features -->
+          <section class="details-block">
+            <span class="section-number">02 / DÉTAILS</span>
+            <h2>Caractéristiques du bien</h2>
+
+            <div class="features-list">
+              @for (feature of item.features; track feature) {
+                <div class="feature-row">
+                  <span class="check-icon">✓</span>
+                  {{ feature }}
+                </div>
+              }
+            </div>
+          </section>
+
+        </main>
+
+        <!-- Contact -->
+        <aside class="contact-card">
+          <div class="contact-card-top">
+            <span class="eyebrow">VOTRE PROJET IMMOBILIER</span>
+            <span class="contact-decoration">↗</span>
+          </div>
+
+          <h3>Ce bien a retenu votre attention ?</h3>
+
+          <p>
+            Notre équipe est à votre disposition pour vous fournir
+            davantage d'informations et organiser une visite.
+          </p>
+
+          <div class="contact-divider"></div>
+
+          <a routerLink="/contact" class="contact-button">
+            Demander des informations
+            <span>↗</span>
+          </a>
+
+          <a
+            [href]="whatsappLink"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="whatsapp-button">
+            Contacter sur WhatsApp
+          </a>
+
+          <span class="contact-note">
+            Un accompagnement personnalisé à chaque étape.
+          </span>
+        </aside>
+
+      </div>
+
+    } @else {
+
+      <div class="not-found">
+        <span class="not-found-icon">⌂</span>
+        <span class="eyebrow">PROPERTY NOT FOUND</span>
+        <h2>Propriété introuvable</h2>
+        <p>Ce bien n'existe pas ou n'est plus disponible.</p>
+
+        <a routerLink="/properties">
+          Découvrir nos propriétés →
+        </a>
+      </div>
+
+    }
+
+  </div>
+</section>

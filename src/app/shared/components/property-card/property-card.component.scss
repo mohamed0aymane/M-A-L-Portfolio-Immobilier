@@ -1,0 +1,142 @@
+
+.property-card {
+  overflow: hidden;
+  background: var(--mal-surface);
+  border: 1px solid var(--mal-border);
+  transition: transform 300ms ease, box-shadow 300ms ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--mal-shadow-lg);
+
+    .property-card__image {
+      transform: scale(1.05);
+    }
+
+    .property-card__arrow {
+      background: var(--mal-primary);
+      color: white;
+    }
+  }
+
+  &__image-wrapper {
+    position: relative;
+    height: 270px;
+    overflow: hidden;
+    background: var(--mal-surface-secondary);
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 600ms ease;
+  }
+
+  &__status {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    padding: 8px 13px;
+    background: white;
+    color: var(--mal-primary);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    &--sold {
+      background: #eee5df;
+    }
+
+    &--rented {
+      background: #e7eee8;
+    }
+  }
+
+  &__id {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    color: white;
+    font-size: 11px;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+  }
+
+  &__content {
+    padding: 24px;
+  }
+
+  &__location {
+    color: var(--mal-accent);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 10px 0 20px;
+    color: var(--mal-primary);
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 500;
+  }
+
+  &__features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--mal-border);
+    color: var(--mal-secondary);
+    font-size: 11px;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+  }
+
+  &__price-label {
+    color: var(--mal-text-light);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  &__price {
+    margin: 6px 0 0;
+    color: var(--mal-primary);
+    font-size: 19px;
+    font-weight: 600;
+
+    small {
+      font-size: 11px;
+      font-weight: 400;
+    }
+  }
+
+  &__arrow {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid var(--mal-border);
+    border-radius: 50%;
+    color: var(--mal-primary);
+    transition: all 250ms ease;
+  }
+}
+
+@media (max-width: 576px) {
+  .property-card {
+    &__image-wrapper {
+      height: 230px;
+    }
+
+    &__content {
+      padding: 20px;
+    }
+  }
+}

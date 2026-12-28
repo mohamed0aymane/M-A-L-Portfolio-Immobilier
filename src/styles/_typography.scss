@@ -1,0 +1,39 @@
+:root {
+  --mal-font-heading: 'Playfair Display', serif;
+  --mal-font-body: 'Inter', sans-serif;
+
+  --mal-text-xs: 0.75rem;
+  --mal-text-sm: 0.875rem;
+  --mal-text-base: 1rem;
+  --mal-text-lg: 1.125rem;
+  --mal-text-xl: 1.25rem;
+
+  --mal-heading-sm: clamp(1.5rem, 3vw, 2rem);
+  --mal-heading-md: clamp(2rem, 4vw, 3rem);
+  --mal-heading-lg: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+body {
+  font-family: var(--mal-font-body);
+  font-size: var(--mal-text-base);
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--mal-font-heading);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-size: var(--mal-heading-lg);
+}
+
+h2 {
+  font-size: var(--mal-heading-md);
+}
+
+h3 {
+  font-size: var(--mal-heading-sm);
+}

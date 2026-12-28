@@ -1,0 +1,236 @@
+
+:host {
+  display: block;
+}
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  padding: 55px 0 0 0;
+  background: #17272c;
+  color: #fff;
+}
+
+.footer .container {
+  width: min(1240px, calc(100% - 64px));
+  margin-inline: auto;
+}
+
+/* MAIN */
+
+.footer__main {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 1fr 1.25fr;
+  gap: 55px;
+  padding-bottom: 75px;
+}
+
+/* BRAND */
+
+.footer__brand {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.footer__logo {
+  color: #fff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 54px;
+  line-height: 1;
+  letter-spacing: -3px;
+  text-decoration: none;
+}
+
+.footer__logo span {
+  color: #c9a46e;
+}
+
+.footer__subtitle {
+  margin-top: 12px;
+  color: #c9a46e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+}
+
+.footer__brand p {
+  max-width: 260px;
+  margin: 25px 0;
+  color: #aeb8b7;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.footer__email {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 8px;
+  color: #e0c49a;
+  font-size: 11px;
+  text-decoration: none;
+  transition: gap 0.25s ease;
+}
+
+/* COLUMNS */
+
+.footer__column {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.footer__column-label {
+  margin-bottom: 22px;
+  color: #c9a46e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+}
+
+.footer__column h3 {
+  margin: 0 0 25px;
+  color: #fff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.footer__column > a {
+  margin-bottom: 15px;
+  color: #aeb8b7;
+  font-size: 12px;
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.footer__column > a:hover {
+  color: #d9b986;
+  transform: translateX(4px);
+}
+
+/* CONTACT COLUMN */
+
+.footer__location {
+  margin-bottom: 15px;
+  color: #aeb8b7;
+  font-size: 12px;
+}
+
+.footer__contact > a:not(.footer__contact-link) {
+  overflow-wrap: anywhere;
+}
+
+.footer__contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 18px;
+  padding: 12px 17px;
+  border: 1px solid rgba(201, 164, 110, 0.55);
+  color: #e0c49a !important;
+  font-size: 10px !important;
+  letter-spacing: 0.8px;
+  transition: background 0.25s ease, color 0.25s ease !important;
+}
+
+.footer__contact-link:hover {
+  transform: none !important;
+  background: #c9a46e;
+  color: #17272c !important;
+}
+
+/* SEPARATOR */
+
+.footer__separator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.footer__separator span:first-child {
+  color: rgba(255, 255, 255, 0.2);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 30px;
+  letter-spacing: -2px;
+}
+
+.footer__separator span:last-child {
+  color: #c9a46e;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .footer__main {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 55px 45px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 65px 0 25px;
+  }
+
+  .footer .container {
+    width: calc(100% - 40px);
+  }
+
+  .footer__main {
+    grid-template-columns: 1fr 1fr;
+    gap: 45px 25px;
+    padding-bottom: 50px;
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer__brand p {
+    max-width: 320px;
+  }
+
+  .footer__column h3 {
+    font-size: 18px;
+  }
+
+  .footer__column > a {
+    font-size: 11px;
+  }
+
+  .footer__contact {
+    grid-column: 1 / -1;
+  }
+
+  .footer__separator span:last-child {
+    max-width: 180px;
+    text-align: right;
+    line-height: 1.7;
+  }
+
+  .footer__bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .footer__main {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__brand,
+  .footer__contact {
+    grid-column: auto;
+  }
+}

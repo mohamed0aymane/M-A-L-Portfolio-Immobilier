@@ -1,0 +1,114 @@
+<section class="projects-section">
+
+    <div class="projects-container">
+
+        @for (project of projects; track project.id) {
+
+        <article class="project-card">
+
+            <div class="project-card__inner">
+
+                <!-- Image -->
+
+                <div class="project-image">
+
+                    <img [src]="project.image" [alt]="project.name" loading="lazy">
+
+                    <div class="floating-info">
+                        <span class="project-status" [class.completed]="project.status === 'Completed'"
+                            [class.progress]="project.status === 'In Progress'"
+                            [class.upcoming]="project.status === 'Upcoming'">
+                            {{ project.status }}
+                        </span>
+
+                        <span class="project-year">
+                            {{ project.year }}
+                        </span>
+                    </div>
+
+                    <span class="image-number">
+                        0{{ project.id }}
+                    </span>
+
+                </div>
+                <!-- Content -->
+                <div class="project-content">
+
+                    <div class="project-meta">
+                        <span class="project-category">
+                            {{ project.category }}
+                        </span>
+
+                        <span class="project-location">
+                            {{ project.city }}, {{ project.country }}
+                        </span>
+                    </div>
+
+                    <h3>{{ project.name }}</h3>
+
+                    <p class="project-tagline">
+                        {{ project.tagline }}
+                    </p>
+
+                    <p class="project-description">
+                        {{ project.description }}
+                    </p>
+
+                    <!-- Details -->
+                    <div class="project-details">
+
+                        <div class="detail-item">
+                            <span class="detail-icon">⌖</span>
+                            <div>
+                                <strong>{{ project.location }}</strong>
+                                <small>Location</small>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-icon">▦</span>
+                            <div>
+                                <strong>{{ project.units }}</strong>
+                                <small>Units</small>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-icon">◫</span>
+                            <div>
+                                <strong>{{ project.landArea }}</strong>
+                                <small>Land Area</small>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <span class="detail-icon">⌂</span>
+                            <div>
+                                <strong>{{ project.floors }}</strong>
+                                <small>Building</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <a [routerLink]="['/projects', project.slug]" class="project-link"
+                        [attr.aria-label]="'Discover ' + project.name">
+                        <span>Discover Project</span>
+                        <span class="link-arrow">↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+        } @empty {
+        <p class="empty-message">
+            No projects available at the moment.
+        </p>
+        }
+
+    </div>
+
+</section>

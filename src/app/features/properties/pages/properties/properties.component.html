@@ -1,0 +1,155 @@
+<section class="properties-page">
+
+    <!-- HERO -->
+    <section class="properties-hero">
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+            <div class="hero-label">
+                <span class="hero-line"></span>
+                <span>OUR EXCLUSIVE COLLECTION</span>
+            </div>
+
+            <h1>
+                Trouvez un lieu
+                <span>qui vous ressemble.</span>
+            </h1>
+
+            <p>
+                Découvrez une sélection de propriétés soigneusement choisies
+                pour donner vie à vos ambitions.
+            </p>
+            <div class="hero-bottom">
+                <span>EXCELLENCE · CONFIANCE · INVESTISSEMENT</span>
+                <span>01 — 06</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATALOGUE -->
+    <section class="properties-section section" id="catalogue">
+        <div class="container">
+
+            <div class="catalogue-header">
+                <div class="catalogue-heading">
+                    <span class="eyebrow">CURATED PROPERTIES</span>
+                    <h2>Des adresses <em>d'exception.</em></h2>
+                    <p>Une collection immobilière pensée pour vos projets.</p>
+                </div>
+
+                <div class="result-counter">
+                    <strong>{{ filteredProperties.length }}</strong>
+                    <span>PROPRIÉTÉS</span>
+                </div>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="filter-panel">
+
+                <div class="search-wrapper">
+                    <span class="search-icon">⌕</span>
+                    <input type="search" placeholder="Ville, propriété..." [value]="searchTerm"
+                        (input)="searchTerm = $any($event.target).value">
+                    <span class="search-hint">RECHERCHER</span>
+                </div>
+
+                <div class="category-filters">
+                    @for (category of categories; track category.value) {
+                    <button type="button" [class.active]="selectedCategory === category.value"
+                        (click)="selectedCategory = category.value">
+                        {{ category.label }}
+                    </button>
+                    }
+                </div>
+
+            </div>
+
+            <!-- PROPERTIES GRID -->
+            <div class="properties-grid">
+
+                @for (property of filteredProperties; track property.id) {
+                <article class="property-card">
+
+                    <a [routerLink]="['/properties', property.id]" class="property-image">
+
+                        <img [src]="property.image" [alt]="property.title" loading="lazy">
+
+                        <span class="property-status" [class.sold]="property.status === 'SOLD'"
+                            [class.rented]="property.status === 'RENTED'">
+                            <span class="status-dot"></span>
+                            {{ getStatusLabel(property.status) }}
+                        </span>
+
+                        <span class="image-overlay"></span>
+
+                        <span class="image-discover">
+                            Découvrir la propriété ↗
+                        </span>
+
+                        <span class="property-number">
+                            N° {{ property.id.toString().padStart(2, '0') }}
+                        </span>
+                    </a>
+
+                    <div class="property-content">
+
+                        <div class="property-location">
+                            <span>⌖</span>
+                            {{ property.location }}
+                        </div>
+
+                        <h3>{{ property.title }}</h3>
+
+                        <div class="property-features">
+                            <span>
+                                <strong>{{ property.area | number }}</strong>
+                                m²
+                            </span>
+                            <span>
+                                <strong>{{ property.bedrooms }}</strong>
+                                chambres
+                            </span>
+                            <span>
+                                <strong>{{ property.bathrooms }}</strong>
+                                SDB
+                            </span>
+                        </div>
+
+                        <div class="property-bottom">
+                            <div class="price-block">
+                                <span>PRIX DE VENTE</span>
+                                <strong>
+                                    {{ property.price | currency:'MAD':'symbol':'1.0-0':'fr-MA' }}
+                                </strong>
+                            </div>
+
+                            <a [routerLink]="['/properties', property.id]" class="discover-button"
+                                [attr.aria-label]="'Découvrir ' + property.title">
+                                ↗
+                            </a>
+                        </div>
+
+                    </div>
+                </article>
+                } @empty {
+                <div class="empty-state">
+                    <span class="empty-icon">⌕</span>
+                    <h3>Aucune propriété trouvée</h3>
+                    <p>Essayez une autre recherche ou une autre catégorie.</p>
+                    <button type="button" (click)="selectedCategory = 'ALL'; searchTerm = ''">
+                        Réinitialiser les filtres ↗
+                    </button>
+                </div>
+                }
+
+            </div>
+
+            <div class="catalogue-footer">
+                <span>END OF COLLECTION</span>
+                <span>M-A-L REAL ESTATE & INVESTMENTS</span>
+            </div>
+
+        </div>
+    </section>
+
+</section>
